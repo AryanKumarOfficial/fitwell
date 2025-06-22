@@ -1,6 +1,7 @@
 "use client";
 import { AnimatePresence, motion } from 'motion/react'
 import React from 'react'
+import { Footer } from './Footer'
 
 const LayoutWrapper = ({
     children,
@@ -21,6 +22,7 @@ const LayoutWrapper = ({
                 className="w-full overflow-x-hidden"
             >
                 {children}
+                <Footer />
             </motion.div>
         </AnimatePresence>
     )

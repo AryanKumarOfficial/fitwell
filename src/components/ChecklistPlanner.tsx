@@ -337,26 +337,23 @@ export function ChecklistPlanner() {
     const getCurrentDayOfWeek = () => {
         const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
         return days[new Date().getDay()];
-    };
-
-    return (
-        <div className="w-full mx-auto my-3">
-            <div className="p-6 rounded-2xl shadow-lg"
+    };    return (
+        <div className="w-full mx-auto my-2 sm:my-3">
+            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-sm sm:shadow-lg"
                 style={{
                     backgroundColor: "var(--card)",
                     color: "var(--card-foreground)",
                     borderColor: "var(--border)",
                     borderWidth: "1px"
-                }}>
-                <div className="flex justify-between items-center mb-6">
-                    <div className="flex items-center space-x-2">
-                        <h2 className="text-xl font-bold">
+                }}>                <div className="flex justify-between items-center mb-4 sm:mb-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-2">
+                        <h2 className="text-base sm:text-xl font-bold mb-1 sm:mb-0">
                             {viewMode === 'daily' ? "Daily Wellness Checklist" : "Weekly Wellness Plan"}
                         </h2>
                         <div className="flex bg-gray-100 dark:bg-gray-800 rounded-md p-0.5">
                             <button
                                 onClick={() => setViewMode('daily')}
-                                className={`px-3 py-1 text-xs font-medium rounded ${viewMode === 'daily'
+                                className={`px-2 sm:px-3 py-1 text-xs font-medium rounded ${viewMode === 'daily'
                                     ? 'bg-white dark:bg-gray-700 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400'
                                     }`}
@@ -373,7 +370,7 @@ export function ChecklistPlanner() {
                                         setSelectedDay(dayExists ? currentDay : weeklyPlan.days[0].day);
                                     }
                                 }}
-                                className={`px-3 py-1 text-xs font-medium rounded ${viewMode === 'weekly'
+                                className={`px-2 sm:px-3 py-1 text-xs font-medium rounded ${viewMode === 'weekly'
                                     ? 'bg-white dark:bg-gray-700 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400'
                                     }`}

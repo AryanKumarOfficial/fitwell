@@ -44,9 +44,8 @@ export default function Home() {
           Track your health progress and achieve your wellness goals
         </p>
       </motion.header>
-      
-      <main className="max-w-6xl mx-auto">
-        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-12">
+        <main className="max-w-6xl mx-auto">
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-12">
           {/* Main content area - 8/12 cols on large screens */}          
           <motion.div 
             className="lg:col-span-8 space-y-4 sm:space-y-6"
@@ -55,7 +54,7 @@ export default function Home() {
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             <ProgressGrid />
-            <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
               <ChecklistPlanner />
               <WorkoutSchedule />
             </div>
