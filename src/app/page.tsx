@@ -1,4 +1,5 @@
 "use client";
+import { GoalCard } from "@/components/GoalCard";
 import MoodTracker from "@/components/MoodTracker";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useTheme } from "next-themes";
@@ -27,6 +28,7 @@ export default function Home() {
         Hello, this text should be green in light mode and amber in dark mode
       </h1>
       <MoodTracker />
+      <GoalCard />
     </div>
   );
 }
