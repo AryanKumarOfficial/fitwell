@@ -3,8 +3,15 @@ import { ThemeProvider } from "next-themes";
 import LayoutWrapper from "@/components/LayoutWrapper";
 
 export const metadata = {
-  title: "Fitness Dashboard",
-  description: "High-performance modular wellness dashboard",
+  title: "FitWell Dashboard",
+  description: "High-performance modular wellness dashboard for tracking health and fitness goals",
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
 };
 
 export default function RootLayout({

@@ -42,6 +42,9 @@ A **modern**, **interactive** wellness dashboard designed to help users track fi
 - 👤 **User Profile**  
   Track personal stats including streak days, level, and achievement points.
 
+- 📱 **Fully Responsive**  
+  Optimized layout for all device sizes from mobile phones to large desktop displays.
+
 ## 🛠️ Getting Started
 
 First, install the dependencies:

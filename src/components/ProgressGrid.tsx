@@ -47,28 +47,27 @@ export function ProgressGrid() {
   // Group statistics by period
   const dailyStats = statistics.filter(stat => stat.period === 'daily');
   const weeklyStats = statistics.filter(stat => stat.period === 'weekly');
-  
-  return (
-    <div className="w-full mx-auto my-3">
-      <div className="mb-4">
-        <h2 className="text-xl font-bold mb-1" style={{ color: "var(--foreground)" }}>
+    return (
+    <div className="w-full mx-auto my-2 sm:my-3">
+      <div className="mb-3 sm:mb-4">
+        <h2 className="text-lg sm:text-xl font-bold mb-1" style={{ color: "var(--foreground)" }}>
           Wellness Progress
         </h2>
-        <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
+        <p className="text-xs sm:text-sm" style={{ color: "var(--muted-foreground)" }}>
           Track your wellness metrics and stay on target
         </p>
       </div>
 
-      <div className="mb-5">
-        <h3 className="text-lg font-semibold mb-3">Daily Metrics</h3>
-        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mb-4 sm:mb-5">
+        <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Daily Metrics</h3>
+        <div className="grid gap-2 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {dailyStats.map((stat) => (
             <motion.div 
               key={stat.id} 
               whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)" }}
               onHoverStart={() => setHoveredItem(stat.id)}
               onHoverEnd={() => setHoveredItem(null)}
-              className="p-5 rounded-2xl relative overflow-hidden"
+              className="p-3 sm:p-5 rounded-xl sm:rounded-2xl relative overflow-hidden"
               style={{
                 backgroundColor: "var(--card)",
                 color: "var(--card-foreground)",
@@ -159,18 +158,17 @@ export function ProgressGrid() {
           ))}
         </div>
       </div>
-      
-      {weeklyStats.length > 0 && (
-        <div className="mb-5">
-          <h3 className="text-lg font-semibold mb-3">Weekly Goals</h3>
-          <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {weeklyStats.length > 0 && (
+        <div className="mb-4 sm:mb-5">
+          <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Weekly Goals</h3>
+          <div className="grid gap-2 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {weeklyStats.map((stat) => (
               <motion.div 
                 key={stat.id} 
                 whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)" }}
                 onHoverStart={() => setHoveredItem(stat.id)}
                 onHoverEnd={() => setHoveredItem(null)}
-                className="p-5 rounded-2xl relative overflow-hidden"
+                className="p-3 sm:p-5 rounded-xl sm:rounded-2xl relative overflow-hidden"
                 style={{
                   backgroundColor: "var(--card)",
                   color: "var(--card-foreground)",

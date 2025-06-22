@@ -25,18 +25,17 @@ export function GoalCard() {
 
   // Calculate progress percentage
   const progressPercentage = Math.min(100, Math.round((goal.current / goal.target) * 100));
-
   return (
-    <div className="w-full mx-auto my-3">
-      <div className="p-6 rounded-2xl shadow-lg"
+    <div className="w-full mx-auto my-2 sm:my-3">
+      <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-sm sm:shadow-lg"
         style={{
           backgroundColor: "var(--card)",
           color: "var(--card-foreground)",
           borderColor: "var(--border)",
           borderWidth: "1px"
         }}>
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="text-xl font-semibold">My Fitness Goal</h3>
+        <div className="flex justify-between items-center mb-3 sm:mb-4">
+          <h3 className="text-base sm:text-xl font-semibold">My Fitness Goal</h3>
           {showSuccess && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}

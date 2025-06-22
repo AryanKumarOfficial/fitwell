@@ -142,20 +142,19 @@ export function WorkoutSchedule() {
 
   // Get today's day name
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long' });
-  
-  return (
-    <div className="w-full mx-auto my-3">
-      <div className="p-6 rounded-2xl shadow-lg" 
+    return (
+    <div className="w-full mx-auto my-2 sm:my-3">
+      <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-sm sm:shadow-lg" 
         style={{
           backgroundColor: "var(--card)",
           color: "var(--card-foreground)",
           borderColor: "var(--border)",
           borderWidth: "1px"
         }}>
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold">Weekly Workout Plan</h2>
+        <div className="flex justify-between items-center mb-4 sm:mb-6">
+          <h2 className="text-base sm:text-xl font-bold">Weekly Workout Plan</h2>
           <div 
-            className="text-sm font-medium px-3 py-1 rounded-full"
+            className="text-xs sm:text-sm font-medium px-2 sm:px-3 py-0.5 sm:py-1 rounded-full"
             style={{ 
               backgroundColor: "var(--primary)",
               color: "var(--primary-foreground)"
@@ -164,9 +163,8 @@ export function WorkoutSchedule() {
             {completionPercentage}% Completed
           </div>
         </div>
-        
-        <div className="mb-6">
-          <div className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full">
+          <div className="mb-4 sm:mb-6">
+          <div className="w-full h-1.5 sm:h-2 bg-gray-200 dark:bg-gray-700 rounded-full">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${completionPercentage}%` }}
@@ -177,11 +175,11 @@ export function WorkoutSchedule() {
           </div>
         </div>
         
-        <div className="flex space-x-2 mb-6 overflow-x-auto pb-2">
+        <div className="flex space-x-1 sm:space-x-2 mb-4 sm:mb-6 overflow-x-auto pb-1 sm:pb-2">
           <button
             onClick={() => setSelectedDay(null)}
             className={cn(
-              "px-3 py-1.5 text-sm font-medium rounded-full whitespace-nowrap transition-colors",
+              "px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm font-medium rounded-full whitespace-nowrap transition-colors",
               "border border-transparent",
               !selectedDay 
                 ? "bg-gray-200 dark:bg-gray-700" 
@@ -197,7 +195,7 @@ export function WorkoutSchedule() {
                 selectedDay === day ? null : day
               )}
               className={cn(
-                "px-3 py-1.5 text-sm font-medium rounded-full whitespace-nowrap transition-colors flex items-center space-x-1",
+                "px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm font-medium rounded-full whitespace-nowrap transition-colors flex items-center space-x-0.5 sm:space-x-1",
                 "border border-transparent",
                 selectedDay === day
                   ? "bg-opacity-20 border-opacity-50"

@@ -60,22 +60,22 @@ export default function MoodTracker() {
     };
 
     return (
-        <div className="w-full mx-auto my-3">
-            <div className="p-6 rounded-2xl shadow-lg" 
+        <div className="w-full mx-auto my-2 sm:my-3">
+            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-sm sm:shadow-lg" 
                  style={{
                     backgroundColor: "var(--card)", 
                     color: "var(--card-foreground)",
                     borderColor: "var(--border)",
                     borderWidth: "1px"
                  }}>
-                <div className="flex justify-between items-center mb-6">
-                    <h3 className="text-xl font-semibold">How are you feeling today?</h3>
+                <div className="flex justify-between items-center mb-4 sm:mb-6">
+                    <h3 className="text-base sm:text-xl font-semibold">How are you feeling today?</h3>
                     {animateSuccess && (
                         <motion.div 
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0 }}
-                            className="text-sm py-1 px-3 rounded-full"
+                            className="text-xs sm:text-sm py-1 px-2 sm:px-3 rounded-full"
                             style={{ backgroundColor: "var(--primary)", color: "var(--primary-foreground)" }}
                         >
                             Mood saved!
@@ -83,15 +83,15 @@ export default function MoodTracker() {
                     )}
                 </div>
                 
-                <div className="grid grid-cols-5 gap-2 mb-4">
+                <div className="grid grid-cols-5 gap-1 sm:gap-2 mb-3 sm:mb-4">
                     {moods.map((mood, i) => (
                         <motion.button
                             key={i}
-                            whileHover={{ y: -5 }}
+                            whileHover={{ y: -3 }}
                             whileTap={{ scale: 0.95 }}
                             onClick={() => handleMoodSelect(i)}
                             className={cn(
-                                "flex flex-col items-center justify-center py-3 px-2 rounded-xl transition-all",
+                                "flex flex-col items-center justify-center py-2 sm:py-3 px-1 sm:px-2 rounded-lg sm:rounded-xl transition-all",
                                 "hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2",
                             )}
                             style={{
@@ -102,26 +102,24 @@ export default function MoodTracker() {
                                 color: "var(--foreground)"
                             }}
                         >
-                            <span className="text-3xl mb-1">{mood.emoji}</span>
-                            <span className="text-xs font-medium mt-1">{mood.label}</span>
+                            <span className="text-2xl sm:text-3xl mb-1">{mood.emoji}</span>
+                            <span className="text-[10px] sm:text-xs font-medium mt-1">{mood.label}</span>
                         </motion.button>
                     ))}
-                </div>
-
-                <AnimatePresence>
+                </div>                <AnimatePresence>
                     {showNoteInput && (
                         <motion.div
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
-                            className="mb-4"
+                            className="mb-3 sm:mb-4"
                         >
                             <div className="flex flex-col space-y-2">
                                 <Input
                                     value={moodNote}
                                     onChange={(e) => setMoodNote(e.target.value)}
                                     placeholder="Add a note about how you're feeling..."
-                                    className="text-sm"
+                                    className="text-xs sm:text-sm py-1 sm:py-2"
                                     style={{
                                         borderColor: "var(--border)",
                                         backgroundColor: "var(--background)",
@@ -131,7 +129,7 @@ export default function MoodTracker() {
                                 <div className="flex space-x-2">
                                     <button
                                         onClick={handleSaveNote}
-                                        className="px-3 py-1 text-xs rounded-md"
+                                        className="px-2 sm:px-3 py-1 text-xs rounded-md"
                                         style={{
                                             backgroundColor: "var(--primary)",
                                             color: "var(--primary-foreground)"
@@ -141,7 +139,7 @@ export default function MoodTracker() {
                                     </button>
                                     <button
                                         onClick={() => setShowNoteInput(false)}
-                                        className="px-3 py-1 text-xs rounded-md"
+                                        className="px-2 sm:px-3 py-1 text-xs rounded-md"
                                         style={{
                                             backgroundColor: "var(--muted)",
                                             color: "var(--muted-foreground)"
@@ -155,10 +153,10 @@ export default function MoodTracker() {
                     )}
                 </AnimatePresence>
                 
-                <div className="border-t pt-4 mt-2" style={{ borderColor: "var(--border)" }}>
+                <div className="border-t pt-3 sm:pt-4 mt-2" style={{ borderColor: "var(--border)" }}>
                     <button 
                         onClick={() => setShowHistory(!showHistory)}
-                        className="text-sm flex items-center"
+                        className="text-xs sm:text-sm flex items-center"
                         style={{ color: "var(--primary)" }}
                     >
                         <span>{showHistory ? "Hide mood history" : "Show mood history"}</span>

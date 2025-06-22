@@ -424,14 +424,13 @@ export function ChecklistPlanner() {
                     </div>
                 )}
 
-                {viewMode === 'weekly' && weeklyPlan && (
-                    <div className="mb-6 space-y-3">
-                        <div className="flex space-x-2 overflow-x-auto pb-2">
+                {viewMode === 'weekly' && weeklyPlan && (                    <div className="mb-4 sm:mb-6">
+                        <div className="flex space-x-1 sm:space-x-2 overflow-x-auto pb-1 sm:pb-2">
                             {weeklyPlan.days.map((day, index) => (
                                 <button
                                     key={day.day}
                                     onClick={() => setSelectedDay(day.day)}
-                                    className={`px-3 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-colors
+                                    className={`px-2 sm:px-3 py-1 sm:py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap transition-colors
                                         ${selectedDay === day.day
                                             ? 'bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-100'
                                             : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
@@ -440,7 +439,7 @@ export function ChecklistPlanner() {
                                 >
                                     <div className="flex flex-col items-center">
                                         <span>{day.day}</span>
-                                        <span className="text-xs mt-1 font-normal">
+                                        <span className="text-[10px] sm:text-xs mt-0.5 sm:mt-1 font-normal">
                                             {getWeeklyDayCompletionPercentage(index)}%
                                         </span>
                                     </div>
@@ -454,14 +453,12 @@ export function ChecklistPlanner() {
                             </div>
                         )}
                     </div>
-                )}
-
-                {viewMode === 'daily' && (
-                    <div className="flex space-x-2 mb-6 overflow-x-auto pb-2">
+                )}                {viewMode === 'daily' && (
+                    <div className="flex space-x-1 sm:space-x-2 mb-4 sm:mb-6 overflow-x-auto pb-1 sm:pb-2">
                         <button
                             onClick={() => setActiveCategory(null)}
                             className={cn(
-                                "px-3 py-1.5 text-sm font-medium rounded-full whitespace-nowrap transition-colors",
+                                "px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm font-medium rounded-full whitespace-nowrap transition-colors",
                                 "border border-transparent",
                                 !activeCategory
                                     ? "bg-gray-200 dark:bg-gray-700"
@@ -477,7 +474,7 @@ export function ChecklistPlanner() {
                                     activeCategory === category.id ? null : category.id
                                 )}
                                 className={cn(
-                                    "px-3 py-1.5 text-sm font-medium rounded-full whitespace-nowrap transition-colors flex items-center space-x-1",
+                                    "px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm font-medium rounded-full whitespace-nowrap transition-colors flex items-center space-x-0.5 sm:space-x-1",
                                     "border border-transparent",
                                     activeCategory === category.id
                                         ? "bg-opacity-20 border-opacity-50"

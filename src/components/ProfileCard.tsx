@@ -197,9 +197,8 @@ export function ProfileCard() {
                 }}
             >
                 <div className="flex items-center mb-6">
-                    <div className="relative mr-4">
-                        <div
-                            className="w-14 h-14 rounded-full overflow-hidden border-2 flex items-center justify-center"
+                    <div className="relative mr-4">                        <div
+                            className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 flex items-center justify-center"
                             style={{
                                 borderColor: "var(--primary)",
                                 background: userData.profileImage ? "transparent" : "var(--primary)"
@@ -208,14 +207,14 @@ export function ProfileCard() {
                             {userData.profileImage ? (
                                 <img src={userData.profileImage} alt={userData.name} className="w-full h-full object-cover" />
                             ) : (
-                                <span className="text-xl font-bold" style={{ color: "var(--primary-foreground)" }}>
+                                <span className="text-base sm:text-xl font-bold" style={{ color: "var(--primary-foreground)" }}>
                                     {userData.name.split(' ').map(n => n[0]).join('')}
                                 </span>
                             )}
                         </div>
 
                         <div
-                            className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
+                            className="absolute -bottom-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold"
                             style={{
                                 backgroundColor: "var(--primary)",
                                 color: "var(--primary-foreground)",
@@ -227,10 +226,10 @@ export function ProfileCard() {
                     </div>
 
                     <div className="flex-grow">
-                        <h3 className="text-lg font-bold">{userData.name}</h3>
-                        <div className="flex items-center text-xs" style={{ color: "var(--muted-foreground)" }}>
+                        <h3 className="text-base sm:text-lg font-bold">{userData.name}</h3>
+                        <div className="flex items-center text-[10px] sm:text-xs" style={{ color: "var(--muted-foreground)" }}>
                             <span>Member since {userData.joinDate}</span>
-                            <span className="mx-2">•</span>
+                            <span className="mx-1 sm:mx-2">•</span>
                             <div className="flex items-center">
                                 <span className="mr-1">🔥</span>
                                 <span>{userData.streak} day streak</span>

@@ -139,19 +139,17 @@ export function ThemeCustomizer() {
                             d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"
                         />
                     </svg>
-                </button>
-
-                {isOpen && (
-                    <div className="p-4 flex flex-col space-y-4">
-                        <div className="flex justify-between items-center mb-2">
-                            <h3 className="text-sm font-medium">Appearance</h3>
+                </button>                {isOpen && (
+                    <div className="p-3 sm:p-4 flex flex-col space-y-3 sm:space-y-4">
+                        <div className="flex justify-between items-center mb-1 sm:mb-2">
+                            <h3 className="text-xs sm:text-sm font-medium">Appearance</h3>
                             <button
                                 onClick={() => setIsOpen(false)}
                                 className="text-muted-foreground hover:text-foreground"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-4 w-4"
+                                    className="h-3 w-3 sm:h-4 sm:w-4"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -164,17 +162,15 @@ export function ThemeCustomizer() {
                                     />
                                 </svg>
                             </button>
-                        </div>
-
-                        <div className="space-y-1.5">
-                            <div className="text-xs" style={{ color: "var(--muted-foreground)" }}>
+                        </div>                        <div className="space-y-1 sm:space-y-1.5">
+                            <div className="text-[10px] sm:text-xs" style={{ color: "var(--muted-foreground)" }}>
                                 Theme Mode
                             </div>
                             <div className="flex space-x-1">
                                 <button
                                     onClick={() => setTheme("light")}
                                     className={cn(
-                                        "flex-1 px-2 py-1 text-xs rounded-md",
+                                        "flex-1 px-1 sm:px-2 py-1 text-[10px] sm:text-xs rounded-md",
                                         theme === "light" ? "bg-primary text-primary-foreground" : "bg-muted"
                                     )}
                                     style={{
@@ -187,7 +183,7 @@ export function ThemeCustomizer() {
                                 <button
                                     onClick={() => setTheme("dark")}
                                     className={cn(
-                                        "flex-1 px-2 py-1 text-xs rounded-md",
+                                        "flex-1 px-1 sm:px-2 py-1 text-[10px] sm:text-xs rounded-md",
                                         theme === "dark" ? "bg-primary text-primary-foreground" : "bg-muted"
                                     )}
                                     style={{
@@ -200,7 +196,7 @@ export function ThemeCustomizer() {
                                 <button
                                     onClick={() => setTheme("system")}
                                     className={cn(
-                                        "flex-1 px-2 py-1 text-xs rounded-md",
+                                        "flex-1 px-1 sm:px-2 py-1 text-[10px] sm:text-xs rounded-md",
                                         theme === "system" ? "bg-primary text-primary-foreground" : "bg-muted"
                                     )}
                                     style={{
@@ -211,10 +207,8 @@ export function ThemeCustomizer() {
                                     Auto
                                 </button>
                             </div>
-                        </div>
-
-                        <div className="space-y-1.5">
-                            <div className="text-xs" style={{ color: "var(--muted-foreground)" }}>
+                        </div>                        <div className="space-y-1 sm:space-y-1.5">
+                            <div className="text-[10px] sm:text-xs" style={{ color: "var(--muted-foreground)" }}>
                                 Color Scheme
                             </div>
                             <div className="grid grid-cols-5 gap-1">
@@ -223,8 +217,8 @@ export function ThemeCustomizer() {
                     key={scheme.id}
                     onClick={() => handleSchemeChange(scheme.id)}
                     className={cn(
-                      "w-6 h-6 rounded-full relative transition-all",
-                      activeScheme === scheme.id && "ring-2 ring-offset-2"
+                      "w-5 h-5 sm:w-6 sm:h-6 rounded-full relative transition-all",
+                      activeScheme === scheme.id && "ring-1 sm:ring-2 ring-offset-1 sm:ring-offset-2"
                     )}                    style={{
                       background: `linear-gradient(45deg, ${scheme.colors.light}, ${scheme.colors.dark})`,
                       "--ring-color": scheme.colors.light,
