@@ -1,4 +1,5 @@
 "use client";
+import MoodTracker from "@/components/MoodTracker";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
@@ -18,13 +19,14 @@ export default function Home() {
       <div className="fixed top-4 right-4">
         <ThemeToggle />
       </div>
-      <h1 
-        style={{ 
-          color: resolvedTheme === "dark" ? "#ffc107" : "#22c55e" 
+      <h1
+        style={{
+          color: resolvedTheme === "dark" ? "#ffc107" : "#22c55e"
         }}
       >
         Hello, this text should be green in light mode and amber in dark mode
       </h1>
+      <MoodTracker />
     </div>
   );
 }
