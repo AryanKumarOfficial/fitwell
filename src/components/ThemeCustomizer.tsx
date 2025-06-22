@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 // Theme color schemes
 const colorSchemes = [
@@ -10,8 +11,8 @@ const colorSchemes = [
         id: "default",
         name: "Default",
         colors: {
-            light: "#22c55e", 
-            dark: "#ffc107"   
+            light: "#22c55e",
+            dark: "#ffc107"
         },
         primary: {
             light: "oklch(0.44 0.22 142)",
@@ -22,8 +23,8 @@ const colorSchemes = [
         id: "azure",
         name: "Azure",
         colors: {
-            light: "#0ea5e9", 
-            dark: "#93c5fd"   
+            light: "#0ea5e9",
+            dark: "#93c5fd"
         },
         primary: {
             light: "oklch(0.57 0.18 223.89)",
@@ -69,41 +70,41 @@ const colorSchemes = [
 ];
 
 export function ThemeCustomizer() {
-  const { theme, setTheme } = useTheme();
-  const [activeScheme, setActiveScheme] = useState<string>("default");
-  const [isOpen, setIsOpen] = useState(false);
-  
-  // Apply the color scheme by updating CSS variables
-  const handleSchemeChange = (schemeId: string) => {
-    setActiveScheme(schemeId);
-    
-    const scheme = colorSchemes.find(s => s.id === schemeId);
-    if (scheme) {
-      // Apply based on current theme (light or dark)
-      const currentTheme = theme === 'system' 
-        ? window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        : theme;
-        
-      document.documentElement.style.setProperty('--primary', currentTheme === 'dark' ? scheme.primary.dark : scheme.primary.light);
-      
-      // Store the selection in localStorage
-      localStorage.setItem('color-scheme', schemeId);
-    }
-  };
+    const { theme, setTheme } = useTheme();
+    const [activeScheme, setActiveScheme] = useState<string>("default");
+    const [isOpen, setIsOpen] = useState(false);
+
+    // Apply the color scheme by updating CSS variables
+    const handleSchemeChange = (schemeId: string) => {
+        setActiveScheme(schemeId);
+
+        const scheme = colorSchemes.find(s => s.id === schemeId);
+        if (scheme) {
+            // Apply based on current theme (light or dark)
+            const currentTheme = theme === 'system'
+                ? window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+                : theme;
+
+            document.documentElement.style.setProperty('--primary', currentTheme === 'dark' ? scheme.primary.dark : scheme.primary.light);
+
+            // Store the selection in localStorage
+            localStorage.setItem('color-scheme', schemeId);
+        }
+    };
     // Initialize from localStorage on mount and respond to theme changes
-  useEffect(() => {
-    const savedScheme = localStorage.getItem('color-scheme') || 'default';
-    setActiveScheme(savedScheme);
-    
-    const scheme = colorSchemes.find(s => s.id === savedScheme);
-    if (scheme) {
-      const currentTheme = theme === 'system' 
-        ? window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        : theme;
-        
-      document.documentElement.style.setProperty('--primary', currentTheme === 'dark' ? scheme.primary.dark : scheme.primary.light);
-    }
-  }, [theme]);
+    useEffect(() => {
+        const savedScheme = localStorage.getItem('color-scheme') || 'default';
+        setActiveScheme(savedScheme);
+
+        const scheme = colorSchemes.find(s => s.id === savedScheme);
+        if (scheme) {
+            const currentTheme = theme === 'system'
+                ? window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+                : theme;
+
+            document.documentElement.style.setProperty('--primary', currentTheme === 'dark' ? scheme.primary.dark : scheme.primary.light);
+        }
+    }, [theme]);
 
     return (
         <div className="fixed bottom-4 right-4 z-50">
@@ -116,30 +117,62 @@ export function ThemeCustomizer() {
                     borderColor: "var(--border)",
                     borderWidth: "1px"
                 }}
-            >
-                <button
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="flex items-center justify-center w-10 h-10"
-                    style={{
-                        backgroundColor: "var(--primary)",
-                        color: "var(--primary-foreground)"
-                    }}
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className={`h-5 w-5 transition-transform ${isOpen ? "rotate-45" : ""}`}
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
+            >                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <button
+                            onClick={() => setIsOpen(!isOpen)}
+                            className="flex items-center justify-center w-10 h-10 relative"
+                            style={{
+                                backgroundColor: "var(--primary)",
+                                color: "var(--primary-foreground)"
+                            }}
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className={`h-5 w-5 transition-transform ${isOpen ? "rotate-45" : ""}`}
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"
+                                />
+                            </svg>
+                        </button>
+                    </TooltipTrigger>
+                    <TooltipContent 
+                        side="left"
+                        sideOffset={10}
+                        className="font-medium bg-card text-card-foreground border border-border shadow-md animate-in zoom-in-90 duration-300"
+                        style={{
+                            backgroundColor: "var(--card)",
+                            color: "var(--card-foreground)",
+                            borderColor: "var(--border)"
+                        }}
                     >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"
-                        />
-                    </svg>
-                </button>                {isOpen && (
+                        <div className="flex items-center gap-1.5">
+                            <svg 
+                                xmlns="http://www.w3.org/2000/svg" 
+                                className="h-3.5 w-3.5" 
+                                fill="none" 
+                                viewBox="0 0 24 24" 
+                                stroke="currentColor"
+                            >
+                                <path 
+                                    strokeLinecap="round" 
+                                    strokeLinejoin="round" 
+                                    strokeWidth={2} 
+                                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" 
+                                />
+                            </svg>
+                            <span>Customize Theme</span>
+                        </div>
+                    </TooltipContent>
+                </Tooltip>
+                {isOpen && (
                     <div className="p-3 sm:p-4 flex flex-col space-y-3 sm:space-y-4">
                         <div className="flex justify-between items-center mb-1 sm:mb-2">
                             <h3 className="text-xs sm:text-sm font-medium">Appearance</h3>
@@ -214,17 +247,17 @@ export function ThemeCustomizer() {
                             <div className="grid grid-cols-5 gap-1">
                                 {colorSchemes.map((scheme) => (
                                     <button
-                    key={scheme.id}
-                    onClick={() => handleSchemeChange(scheme.id)}
-                    className={cn(
-                      "w-5 h-5 sm:w-6 sm:h-6 rounded-full relative transition-all",
-                      activeScheme === scheme.id && "ring-1 sm:ring-2 ring-offset-1 sm:ring-offset-2"
-                    )}                    style={{
-                      background: `linear-gradient(45deg, ${scheme.colors.light}, ${scheme.colors.dark})`,
-                      "--ring-color": scheme.colors.light,
-                      "--ring-offset-color": "var(--background)"
-                    } as React.CSSProperties}
-                    title={scheme.name}
+                                        key={scheme.id}
+                                        onClick={() => handleSchemeChange(scheme.id)}
+                                        className={cn(
+                                            "w-5 h-5 sm:w-6 sm:h-6 rounded-full relative transition-all",
+                                            activeScheme === scheme.id && "ring-1 sm:ring-2 ring-offset-1 sm:ring-offset-2"
+                                        )} style={{
+                                            background: `linear-gradient(45deg, ${scheme.colors.light}, ${scheme.colors.dark})`,
+                                            "--ring-color": scheme.colors.light,
+                                            "--ring-offset-color": "var(--background)"
+                                        } as React.CSSProperties}
+                                        title={scheme.name}
                                     >
                                         {activeScheme === scheme.id && (
                                             <svg

@@ -54,8 +54,8 @@ const daysOfWeek = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Sat
 
 export function WorkoutSchedule() {
   const [workouts, setWorkouts] = useState<Workout[]>([
-    { 
-      id: "1", 
+    {
+      id: "1",
       title: "Morning Run",
       day: "Monday",
       time: "07:00",
@@ -64,8 +64,8 @@ export function WorkoutSchedule() {
       difficulty: "intermediate",
       completed: true
     },
-    { 
-      id: "2", 
+    {
+      id: "2",
       title: "Upper Body Strength",
       day: "Tuesday",
       time: "18:30",
@@ -74,8 +74,8 @@ export function WorkoutSchedule() {
       difficulty: "advanced",
       completed: false
     },
-    { 
-      id: "3", 
+    {
+      id: "3",
       title: "Yoga Flow",
       day: "Wednesday",
       time: "19:00",
@@ -84,8 +84,8 @@ export function WorkoutSchedule() {
       difficulty: "beginner",
       completed: false
     },
-    { 
-      id: "4", 
+    {
+      id: "4",
       title: "Active Recovery",
       day: "Thursday",
       time: "17:30",
@@ -94,8 +94,8 @@ export function WorkoutSchedule() {
       difficulty: "beginner",
       completed: false
     },
-    { 
-      id: "5", 
+    {
+      id: "5",
       title: "HIIT Workout",
       day: "Friday",
       time: "18:00",
@@ -104,8 +104,8 @@ export function WorkoutSchedule() {
       difficulty: "advanced",
       completed: false
     },
-    { 
-      id: "6", 
+    {
+      id: "6",
       title: "Lower Body Strength",
       day: "Saturday",
       time: "09:30",
@@ -115,10 +115,10 @@ export function WorkoutSchedule() {
       completed: false
     },
   ]);
-  
+
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
   const [expandedWorkout, setExpandedWorkout] = useState<string | null>(null);
-  
+
   const handleToggleComplete = (id: string) => {
     setWorkouts(
       workouts.map((workout) =>
@@ -126,25 +126,23 @@ export function WorkoutSchedule() {
       )
     );
   };
-  
+
   const toggleExpandWorkout = (id: string) => {
     setExpandedWorkout(expandedWorkout === id ? null : id);
   };
-  
+
   // Filter workouts by selected day
-  const filteredWorkouts = selectedDay 
+  const filteredWorkouts = selectedDay
     ? workouts.filter(workout => workout.day === selectedDay)
     : workouts;
-  
+
   // Calculate completion percentage
   const completedCount = workouts.filter(workout => workout.completed).length;
-  const completionPercentage = Math.round((completedCount / workouts.length) * 100) || 0;
-
-  // Get today's day name
+  const completionPercentage = Math.round((completedCount / workouts.length) * 100) || 0;  // Get today's day name
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long' });
-    return (
+  return (
     <div className="w-full mx-auto my-2 sm:my-3">
-      <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-sm sm:shadow-lg" 
+      <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-sm sm:shadow-lg"
         style={{
           backgroundColor: "var(--card)",
           color: "var(--card-foreground)",
@@ -153,9 +151,9 @@ export function WorkoutSchedule() {
         }}>
         <div className="flex justify-between items-center mb-4 sm:mb-6">
           <h2 className="text-base sm:text-xl font-bold">Weekly Workout Plan</h2>
-          <div 
+          <div
             className="text-xs sm:text-sm font-medium px-2 sm:px-3 py-0.5 sm:py-1 rounded-full"
-            style={{ 
+            style={{
               backgroundColor: "var(--primary)",
               color: "var(--primary-foreground)"
             }}
@@ -163,7 +161,7 @@ export function WorkoutSchedule() {
             {completionPercentage}% Completed
           </div>
         </div>
-          <div className="mb-4 sm:mb-6">
+        <div className="mb-4 sm:mb-6">
           <div className="w-full h-1.5 sm:h-2 bg-gray-200 dark:bg-gray-700 rounded-full">
             <motion.div
               initial={{ width: 0 }}
@@ -174,15 +172,15 @@ export function WorkoutSchedule() {
             />
           </div>
         </div>
-        
+
         <div className="flex space-x-1 sm:space-x-2 mb-4 sm:mb-6 overflow-x-auto pb-1 sm:pb-2">
           <button
             onClick={() => setSelectedDay(null)}
             className={cn(
               "px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm font-medium rounded-full whitespace-nowrap transition-colors",
               "border border-transparent",
-              !selectedDay 
-                ? "bg-gray-200 dark:bg-gray-700" 
+              !selectedDay
+                ? "bg-gray-200 dark:bg-gray-700"
                 : "hover:bg-gray-100 dark:hover:bg-gray-800"
             )}
           >
@@ -203,13 +201,13 @@ export function WorkoutSchedule() {
                 day === today && "ring-1 ring-primary"
               )}
               style={{
-                backgroundColor: selectedDay === day 
+                backgroundColor: selectedDay === day
                   ? `var(--primary-opacity-light)`
                   : "transparent",
-                borderColor: selectedDay === day 
+                borderColor: selectedDay === day
                   ? "var(--primary)"
                   : "transparent",
-                color: selectedDay === day 
+                color: selectedDay === day
                   ? "var(--primary)"
                   : "var(--foreground)"
               }}
@@ -217,184 +215,189 @@ export function WorkoutSchedule() {
               <span>{day.slice(0, 3)}</span>
               {day === today && (
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary ml-1" />
-              )}
-            </button>
-          ))}
-        </div>
-        
-        <div className="space-y-3">
-          <AnimatePresence>
-            {filteredWorkouts.map((workout) => (
-              <motion.div
-                key={workout.id}
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.2 }}
-                className="rounded-lg overflow-hidden border"
-                style={{ borderColor: "var(--border)" }}
-              >
-                <div 
-                  className="p-4 flex items-center justify-between cursor-pointer"
-                  onClick={() => toggleExpandWorkout(workout.id)}
-                  style={{
-                    backgroundColor: expandedWorkout === workout.id 
-                      ? `${typeColors[workout.type]}10`
-                      : "transparent",
-                    borderLeft: `3px solid ${typeColors[workout.type]}`
-                  }}
+              )}          </button>
+          ))}        </div>
+
+        <div className="overflow-y-auto pr-1 max-h-[25rem] scroll-smooth"
+          style={{
+            scrollbarGutter: "stable",
+            scrollbarWidth: "thin",
+            scrollbarColor: "var(--primary-opacity-light) var(--card)"
+          }}>
+          <div className="space-y-3">
+            <AnimatePresence>
+              {filteredWorkouts.map((workout) => (
+                <motion.div
+                  key={workout.id}
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="rounded-lg overflow-hidden border"
+                  style={{ borderColor: "var(--border)" }}
                 >
-                  <div className="flex items-center space-x-3">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleToggleComplete(workout.id);
-                      }}
-                      className={cn(
-                        "w-5 h-5 rounded-full border flex items-center justify-center transition-colors flex-shrink-0",
-                        workout.completed ? "bg-opacity-100" : "bg-transparent"
-                      )}
-                      style={{
-                        borderColor: typeColors[workout.type],
-                        backgroundColor: workout.completed ? typeColors[workout.type] : "transparent"
-                      }}
-                    >
-                      {workout.completed && (
-                        <svg 
-                          xmlns="http://www.w3.org/2000/svg" 
-                          className="h-3 w-3 text-white" 
-                          viewBox="0 0 20 20" 
-                          fill="currentColor"
-                        >
-                          <path 
-                            fillRule="evenodd" 
-                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" 
-                            clipRule="evenodd" 
-                          />
-                        </svg>
-                      )}
-                    </button>
-                    
-                    <div>
-                      <div className="font-medium">
-                        {workout.title}
-                      </div>
-                      <div className="text-xs flex items-center mt-1" style={{ color: "var(--muted-foreground)" }}>
-                        <span className="mr-2">{workout.day}</span>
-                        <span>•</span>
-                        <span className="mx-2">{workout.time}</span>
-                        <span>•</span>
-                        <span className="ml-2">{workout.duration}</span>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center space-x-2">
-                    <div 
-                      className="text-xs px-2 py-0.5 rounded-full"
-                      style={{
-                        backgroundColor: difficultyBadges[workout.difficulty].bg,
-                        color: difficultyBadges[workout.difficulty].text
-                      }}
-                    >
-                      {workout.difficulty}
-                    </div>
-                    
-                    <div 
-                      className="w-6 h-6 rounded-full flex items-center justify-center"
-                      style={{
-                        backgroundColor: `${typeColors[workout.type]}20`,
-                        color: typeColors[workout.type]
-                      }}
-                    >
-                      {typeIcons[workout.type]}
-                    </div>
-                    
-                    <svg 
-                      xmlns="http://www.w3.org/2000/svg" 
-                      className={`h-4 w-4 transition-transform ${expandedWorkout === workout.id ? "rotate-180" : ""}`}
-                      style={{ color: "var(--muted-foreground)" }}
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </div>
-                </div>
-                
-                {expandedWorkout === workout.id && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="p-4 border-t text-sm"
-                    style={{ borderColor: "var(--border)" }}
+                  <div
+                    className="p-4 flex items-center justify-between cursor-pointer"
+                    onClick={() => toggleExpandWorkout(workout.id)}
+                    style={{
+                      backgroundColor: expandedWorkout === workout.id
+                        ? `${typeColors[workout.type]}10`
+                        : "transparent",
+                      borderLeft: `3px solid ${typeColors[workout.type]}`
+                    }}
                   >
-                    <div className="flex justify-between">
-                      <div>
-                        <div className="font-medium mb-2">Workout Details</div>
-                        <ul className="space-y-1 list-disc list-inside" style={{ color: "var(--muted-foreground)" }}>
-                          <li>Focus on proper form throughout</li>
-                          <li>Stay hydrated during exercise</li>
-                          <li>Include proper warm-up and cool-down</li>
-                        </ul>
-                      </div>
-                      
-                      <div className="flex flex-col items-end justify-between">
-                        <div className="flex space-x-2">
-                          <button
-                            className="text-xs px-3 py-1 rounded-md"
-                            style={{
-                              backgroundColor: "var(--primary)",
-                              color: "var(--primary-foreground)"
-                            }}
+                    <div className="flex items-center space-x-3">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleToggleComplete(workout.id);
+                        }}
+                        className={cn(
+                          "w-5 h-5 rounded-full border flex items-center justify-center transition-colors flex-shrink-0",
+                          workout.completed ? "bg-opacity-100" : "bg-transparent"
+                        )}
+                        style={{
+                          borderColor: typeColors[workout.type],
+                          backgroundColor: workout.completed ? typeColors[workout.type] : "transparent"
+                        }}
+                      >
+                        {workout.completed && (
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-3 w-3 text-white"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
                           >
-                            Start
-                          </button>
-                          <button
-                            className="text-xs px-3 py-1 rounded-md"
-                            style={{
-                              backgroundColor: "var(--muted)",
-                              color: "var(--muted-foreground)"
-                            }}
-                          >
-                            Reschedule
-                          </button>
-                        </div>
-                        
-                        <div 
-                          className="text-xs mt-4 flex items-center"
-                          style={{ color: "var(--muted-foreground)" }}
-                        >
-                          <svg 
-                            xmlns="http://www.w3.org/2000/svg" 
-                            className="h-3 w-3 mr-1" 
-                            fill="none" 
-                            viewBox="0 0 24 24" 
-                            stroke="currentColor"
-                          >
-                            <path 
-                              strokeLinecap="round" 
-                              strokeLinejoin="round" 
-                              strokeWidth={2} 
-                              d="M13 10V3L4 14h7v7l9-11h-7z" 
+                            <path
+                              fillRule="evenodd"
+                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                              clipRule="evenodd"
                             />
                           </svg>
-                          <span>Est. calories: 300-400</span>
+                        )}
+                      </button>
+
+                      <div>
+                        <div className="font-medium">
+                          {workout.title}
+                        </div>
+                        <div className="text-xs flex items-center mt-1" style={{ color: "var(--muted-foreground)" }}>
+                          <span className="mr-2">{workout.day}</span>
+                          <span>•</span>
+                          <span className="mx-2">{workout.time}</span>
+                          <span>•</span>
+                          <span className="ml-2">{workout.duration}</span>
                         </div>
                       </div>
                     </div>
-                  </motion.div>
-                )}
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
-        
-        <div className="mt-4 text-xs" style={{ color: "var(--muted-foreground)" }}>
-          <p>Tip: Click on a workout to see details. Mark completed workouts to track your progress.</p>
+
+                    <div className="flex items-center space-x-2">
+                      <div
+                        className="text-xs px-2 py-0.5 rounded-full"
+                        style={{
+                          backgroundColor: difficultyBadges[workout.difficulty].bg,
+                          color: difficultyBadges[workout.difficulty].text
+                        }}
+                      >
+                        {workout.difficulty}
+                      </div>
+
+                      <div
+                        className="w-6 h-6 rounded-full flex items-center justify-center"
+                        style={{
+                          backgroundColor: `${typeColors[workout.type]}20`,
+                          color: typeColors[workout.type]
+                        }}
+                      >
+                        {typeIcons[workout.type]}
+                      </div>
+
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className={`h-4 w-4 transition-transform ${expandedWorkout === workout.id ? "rotate-180" : ""}`}
+                        style={{ color: "var(--muted-foreground)" }}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  {expandedWorkout === workout.id && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="p-4 border-t text-sm"
+                      style={{ borderColor: "var(--border)" }}
+                    >
+                      <div className="flex justify-between">
+                        <div>
+                          <div className="font-medium mb-2">Workout Details</div>
+                          <ul className="space-y-1 list-disc list-inside" style={{ color: "var(--muted-foreground)" }}>
+                            <li>Focus on proper form throughout</li>
+                            <li>Stay hydrated during exercise</li>
+                            <li>Include proper warm-up and cool-down</li>
+                          </ul>
+                        </div>
+
+                        <div className="flex flex-col items-end justify-between">
+                          <div className="flex space-x-2">
+                            <button
+                              className="text-xs px-3 py-1 rounded-md"
+                              style={{
+                                backgroundColor: "var(--primary)",
+                                color: "var(--primary-foreground)"
+                              }}
+                            >
+                              Start
+                            </button>
+                            <button
+                              className="text-xs px-3 py-1 rounded-md"
+                              style={{
+                                backgroundColor: "var(--muted)",
+                                color: "var(--muted-foreground)"
+                              }}
+                            >
+                              Reschedule
+                            </button>
+                          </div>
+
+                          <div
+                            className="text-xs mt-4 flex items-center"
+                            style={{ color: "var(--muted-foreground)" }}
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              className="h-3 w-3 mr-1"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M13 10V3L4 14h7v7l9-11h-7z"
+                              />
+                            </svg>
+                            <span>Est. calories: 300-400</span>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-4 text-xs" style={{ color: "var(--muted-foreground)" }}>
+            <p>Tip: Click on a workout to see details. Mark completed workouts to track your progress.</p>
+          </div>
         </div>
       </div>
     </div>
