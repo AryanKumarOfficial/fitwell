@@ -1,56 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧘‍♀️ FitWell Dashboard
 
-# 🧘‍♀️ Fitness & Wellness Dashboard
-
-A **modular**, **high-performance** wellness dashboard crafted to track your daily habits, moods, and health goals — built with modern tools and animations for a beautiful user experience.
+A **modern**, **interactive** wellness dashboard designed to help users track fitness progress, mood, daily habits, and health goals — built with the latest web technologies and engaging animations for an exceptional user experience.
 
 ## 🚀 Built With
-- **Next.js 15** – App Router, Server Components  
-- **TypeScript** – For type safety and better DX  
-- **Tailwind CSS** – Utility-first styling  
-- **shadcn/ui** – Beautifully styled UI components  
-- **zustand** – Lightweight and scalable state management  
-- **Framer Motion** – Powerful animations and smooth transitions  
 
----
+- **Next.js 15** – App Router with Turbopack
+- **React 19** – Latest React features
+- **TypeScript** – For type safety and enhanced developer experience
+- **Tailwind CSS v4** – Utility-first styling
+- **Radix UI Components** – Accessible UI primitives
+- **Zustand** – Lightweight and efficient state management
+- **Motion** – Fluid animations and transitions
+- **Next Themes** – Seamless theme switching
 
 ## ✨ Features
 
-- 📊 **Emoji Mood Tracker**  
-  Log your mood with fun emoji taps and smooth feedback animations.
+- 📊 **Interactive Dashboard**  
+  Comprehensive overview of all health and fitness metrics in a responsive layout.
 
-- 💧 **Animated Progress Bars**  
-  Visualize your progress in hydration, sleep, and workout goals.
+- 😊 **Emoji Mood Tracker**  
+  Record your daily mood with interactive emoji selections and note-taking capability.
 
-- 🧑‍🏫 **Coach Card**  
-  Display your wellness coach's image, bio, and schedule.
+- 📈 **Progress Grid**  
+  Visualize statistics including calories burned, steps, workouts completed, and sleep quality.
 
-- 🌙 **Dark / Light Mode**  
-  Toggle between themes seamlessly.
+- ✅ **Checklist Planner**  
+  Manage daily wellness tasks and track completion status.
 
-- 🔀 **Smooth Route Transitions**  
-  Fluid navigation using Framer Motion for route-based animations.
+- 🏋️ **Workout Schedule**  
+  Plan and track weekly workout routines.
 
----
+- 🎯 **Goal Setting**  
+  Set, edit, and track personal fitness and wellness goals.
 
+- 👨‍🏫 **Coach Connection**  
+  Access your wellness coach's profile and guidance.
 
+- 🎨 **Theme Customization**  
+  Toggle between dark/light modes and customize theme colors.
 
+- 👤 **User Profile**  
+  Track personal stats including streak days, level, and achievement points.
 
-First, run the development server:
+## 🛠️ Getting Started
+
+First, install the dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Using pnpm (recommended)
+pnpm install
+
+# Or using npm
+npm install
+
+# Or using yarn
+yarn install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then, run the development server:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Using pnpm with Turbopack
+pnpm dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Or using npm
+npm run dev
 
+# Or using yarn
+yarn dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the dashboard.
+
+## 🔧 Project Structure
+
+- **`/src/components`** - UI components including dashboard widgets
+- **`/src/app`** - Next.js App Router pages
+- **`/src/lib`** - Utility functions and state management
+- **`/src/data`** - JSON data files for user stats, checklists, and weekly plans
+
+## 🌐 Key Components
+
+- **ProgressGrid** - Main statistics display
+- **MoodTracker** - Daily mood logging system
+- **ChecklistPlanner** - Task management widget
+- **WorkoutSchedule** - Weekly exercise planner
+- **GoalCard** - Personal goal setting
+- **ProfileCard** - User profile and achievements
+- **ThemeCustomizer** - Theme customization controls
+
+## 👨‍💻 Developers
+
+This project was developed by:
+
+- **[Aryan Kumar](https://github.com/aryankumarofficial)** - Lead Developer
+- **[Aditya Singh](https://github.com/aditya-singhofficial)** - Frontend Developer
