@@ -31,20 +31,18 @@ export function CoachCard() {
               className="w-24 h-24 rounded-full border-2 overflow-hidden relative"
               style={{ borderColor: "var(--primary)" }}
             >
-              {/* Fallback placeholder if image is not available */}
-              <div
+              {/* <div
                 className="absolute inset-0 flex items-center justify-center text-3xl font-bold"
                 style={{ backgroundColor: "var(--primary)", color: "var(--primary-foreground)" }}
               >
                 AF
-              </div>
-              {/* If you have the coach image, uncomment this:
+              </div> */}
               <img
-                src="/coach-avatar.png"
+                src="https://img.freepik.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?semt=ais_hybrid&w=740"
                 alt="Coach Aryan Fitness"
                 className="w-full h-full object-cover"
               />
-              */}
+
             </motion.div>
             <div
               className="absolute bottom-0 right-0 w-8 h-8 rounded-full flex items-center justify-center"
