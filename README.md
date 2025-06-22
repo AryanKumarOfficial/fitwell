@@ -1,6 +1,40 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# 🧘‍♀️ Fitness & Wellness Dashboard
+
+A **modular**, **high-performance** wellness dashboard crafted to track your daily habits, moods, and health goals — built with modern tools and animations for a beautiful user experience.
+
+## 🚀 Built With
+- **Next.js 15** – App Router, Server Components  
+- **TypeScript** – For type safety and better DX  
+- **Tailwind CSS** – Utility-first styling  
+- **shadcn/ui** – Beautifully styled UI components  
+- **zustand** – Lightweight and scalable state management  
+- **Framer Motion** – Powerful animations and smooth transitions  
+
+---
+
+## ✨ Features
+
+- 📊 **Emoji Mood Tracker**  
+  Log your mood with fun emoji taps and smooth feedback animations.
+
+- 💧 **Animated Progress Bars**  
+  Visualize your progress in hydration, sleep, and workout goals.
+
+- 🧑‍🏫 **Coach Card**  
+  Display your wellness coach's image, bio, and schedule.
+
+- 🌙 **Dark / Light Mode**  
+  Toggle between themes seamlessly.
+
+- 🔀 **Smooth Route Transitions**  
+  Fluid navigation using Framer Motion for route-based animations.
+
+---
+
+
+
 
 First, run the development server:
 
