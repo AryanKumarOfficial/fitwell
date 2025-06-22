@@ -143,7 +143,7 @@ export const useDashboardStore = create<DashboardState>()(
           const today = new Date().toISOString().split('T')[0];
           const existingEntryIndex = state.moodEntries.findIndex(entry => entry.date === today);
           
-          let newEntries = [...state.moodEntries];
+          const newEntries = [...state.moodEntries];
           
           if (existingEntryIndex >= 0) {
             // Update existing entry

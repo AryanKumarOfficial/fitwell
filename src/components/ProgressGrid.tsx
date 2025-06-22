@@ -38,16 +38,16 @@ const categoryColors = {
 export function ProgressGrid() {
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const { statistics, updateStatistic } = useDashboardStore();
-  
+
   // Function to calculate progress percentage
   const getProgressPercentage = (stat: DashboardStatistic) => {
     return Math.min(100, Math.round((stat.value / stat.goal) * 100));
   };
-  
+
   // Group statistics by period
   const dailyStats = statistics.filter(stat => stat.period === 'daily');
   const weeklyStats = statistics.filter(stat => stat.period === 'weekly');
-    return (
+  return (
     <div className="w-full mx-auto my-2 sm:my-3">
       <div className="mb-3 sm:mb-4">
         <h2 className="text-lg sm:text-xl font-bold mb-1" style={{ color: "var(--foreground)" }}>
@@ -62,8 +62,8 @@ export function ProgressGrid() {
         <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Daily Metrics</h3>
         <div className="grid gap-2 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {dailyStats.map((stat) => (
-            <motion.div 
-              key={stat.id} 
+            <motion.div
+              key={stat.id}
               whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)" }}
               onHoverStart={() => setHoveredItem(stat.id)}
               onHoverEnd={() => setHoveredItem(null)}
@@ -75,16 +75,16 @@ export function ProgressGrid() {
                 borderWidth: "1px"
               }}
             >
-              <div 
+              <div
                 className="absolute top-0 right-0 w-20 h-20 -mr-5 -mt-5 opacity-5 rounded-full"
                 style={{ backgroundColor: categoryColors[stat.category] }}
               />
-              
+
               <div className="flex justify-between items-start mb-3">
                 <div className="flex items-center">
-                  <div 
+                  <div
                     className="p-2 rounded-lg mr-3"
-                    style={{ 
+                    style={{
                       backgroundColor: `${categoryColors[stat.category]}20`,
                       color: categoryColors[stat.category]
                     }}
@@ -93,9 +93,9 @@ export function ProgressGrid() {
                   </div>
                   <h4 className="font-semibold">{stat.name}</h4>
                 </div>
-                <div 
+                <div
                   className="text-sm font-medium rounded-full px-2 py-1 flex items-center"
-                  style={{ 
+                  style={{
                     backgroundColor: `${categoryColors[stat.category]}20`,
                     color: categoryColors[stat.category]
                   }}
@@ -116,7 +116,7 @@ export function ProgressGrid() {
                   )}
                 </div>
               </div>
-              
+
               <div className="mb-3">
                 <div className="w-full h-2 rounded-full overflow-hidden" style={{ backgroundColor: "var(--muted)" }}>
                   <motion.div
@@ -128,7 +128,7 @@ export function ProgressGrid() {
                   />
                 </div>
               </div>
-              
+
               <div className="flex justify-between text-sm">
                 <div style={{ color: "var(--muted-foreground)" }}>
                   {stat.value} of {stat.goal} {stat.unit}
@@ -139,14 +139,14 @@ export function ProgressGrid() {
                   </div>
                 )}
               </div>
-              
+
               {hoveredItem === stat.id && (
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.2 }}
                   className="absolute bottom-0 left-0 right-0 p-3 text-xs"
-                  style={{ 
+                  style={{
                     backgroundColor: "var(--primary)",
                     color: "var(--primary-foreground)"
                   }}
@@ -158,13 +158,13 @@ export function ProgressGrid() {
           ))}
         </div>
       </div>
-        {weeklyStats.length > 0 && (
+      {weeklyStats.length > 0 && (
         <div className="mb-4 sm:mb-5">
           <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Weekly Goals</h3>
           <div className="grid gap-2 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {weeklyStats.map((stat) => (
-              <motion.div 
-                key={stat.id} 
+              <motion.div
+                key={stat.id}
                 whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)" }}
                 onHoverStart={() => setHoveredItem(stat.id)}
                 onHoverEnd={() => setHoveredItem(null)}
@@ -178,9 +178,9 @@ export function ProgressGrid() {
               >
                 <div className="flex justify-between items-start mb-3">
                   <div className="flex items-center">
-                    <div 
+                    <div
                       className="p-2 rounded-lg mr-3"
-                      style={{ 
+                      style={{
                         backgroundColor: `${categoryColors[stat.category]}20`,
                         color: categoryColors[stat.category]
                       }}
@@ -189,9 +189,9 @@ export function ProgressGrid() {
                     </div>
                     <h4 className="font-semibold">{stat.name}</h4>
                   </div>
-                  <div 
+                  <div
                     className="text-sm font-medium rounded-full px-2 py-1"
-                    style={{ 
+                    style={{
                       backgroundColor: `${categoryColors[stat.category]}20`,
                       color: categoryColors[stat.category]
                     }}
@@ -199,7 +199,7 @@ export function ProgressGrid() {
                     {getProgressPercentage(stat)}%
                   </div>
                 </div>
-                
+
                 <div className="mb-3">
                   <div className="w-full h-2 rounded-full overflow-hidden" style={{ backgroundColor: "var(--muted)" }}>
                     <motion.div
@@ -211,7 +211,7 @@ export function ProgressGrid() {
                     />
                   </div>
                 </div>
-                
+
                 <div className="flex justify-between text-sm">
                   <div style={{ color: "var(--muted-foreground)" }}>
                     {stat.value} of {stat.goal} {stat.unit}
@@ -225,13 +225,13 @@ export function ProgressGrid() {
           </div>
         </div>
       )}
-      
+
       <div className="mt-4 p-4 rounded-lg text-sm" style={{ backgroundColor: "var(--muted)", color: "var(--muted-foreground)" }}>
         <div className="flex items-center">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>Click "+ Add" to update your progress. Hover over each card for personalized feedback.</span>
+          <span>Click &quot;+ Add&quot; to update your progress. Hover over each card for personalized feedback.</span>
         </div>
       </div>
     </div>

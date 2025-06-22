@@ -1,5 +1,4 @@
 "use client";
-import { useTheme } from "next-themes";
 import { FooterLink, SocialIcon } from "./helpers/footer";
 
 export function Footer() {

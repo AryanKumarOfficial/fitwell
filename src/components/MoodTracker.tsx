@@ -1,16 +1,16 @@
 "use client";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { useDashboardStore, MoodEntry } from "@/lib/useDashboardStore";
+import { useDashboardStore } from "@/lib/useDashboardStore";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 
 const moods = [
-    { emoji: "😁", label: "Great", color: "#4ade80" }, // green-400
-    { emoji: "🙂", label: "Good", color: "#a3e635" },  // lime-400
-    { emoji: "😐", label: "Okay", color: "#facc15" },  // yellow-400
-    { emoji: "😔", label: "Low", color: "#fb923c" },   // orange-400
-    { emoji: "😣", label: "Bad", color: "#f87171" }    // red-400
+    { emoji: "😁", label: "Great", color: "#4ade80" },
+    { emoji: "🙂", label: "Good", color: "#a3e635" },
+    { emoji: "😐", label: "Okay", color: "#facc15" },
+    { emoji: "😔", label: "Low", color: "#fb923c" },
+    { emoji: "😣", label: "Bad", color: "#f87171" }
 ];
 
 export default function MoodTracker() {
@@ -19,7 +19,7 @@ export default function MoodTracker() {
     const [animateSuccess, setAnimateSuccess] = useState(false);
     const [moodNote, setMoodNote] = useState("");
     const [showNoteInput, setShowNoteInput] = useState(false);
-    
+
     const handleMoodSelect = (index: number) => {
         if (index === currentMood) {
             setShowNoteInput(true);
@@ -39,7 +39,7 @@ export default function MoodTracker() {
     };
 
     // Get recent mood entries, most recent first
-    const recentEntries = [...moodEntries].sort((a, b) => 
+    const recentEntries = [...moodEntries].sort((a, b) =>
         new Date(b.date).getTime() - new Date(a.date).getTime()
     ).slice(0, 7);
 
@@ -49,7 +49,7 @@ export default function MoodTracker() {
         const today = new Date();
         const yesterday = new Date(today);
         yesterday.setDate(yesterday.getDate() - 1);
-        
+
         if (date.toDateString() === today.toDateString()) {
             return "Today";
         } else if (date.toDateString() === yesterday.toDateString()) {
@@ -61,17 +61,17 @@ export default function MoodTracker() {
 
     return (
         <div className="w-full mx-auto my-2 sm:my-3">
-            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-sm sm:shadow-lg" 
-                 style={{
-                    backgroundColor: "var(--card)", 
+            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-sm sm:shadow-lg"
+                style={{
+                    backgroundColor: "var(--card)",
                     color: "var(--card-foreground)",
                     borderColor: "var(--border)",
                     borderWidth: "1px"
-                 }}>
+                }}>
                 <div className="flex justify-between items-center mb-4 sm:mb-6">
                     <h3 className="text-base sm:text-xl font-semibold">How are you feeling today?</h3>
                     {animateSuccess && (
-                        <motion.div 
+                        <motion.div
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0 }}
@@ -82,7 +82,7 @@ export default function MoodTracker() {
                         </motion.div>
                     )}
                 </div>
-                
+
                 <div className="grid grid-cols-5 gap-1 sm:gap-2 mb-3 sm:mb-4">
                     {moods.map((mood, i) => (
                         <motion.button
@@ -152,28 +152,28 @@ export default function MoodTracker() {
                         </motion.div>
                     )}
                 </AnimatePresence>
-                
+
                 <div className="border-t pt-3 sm:pt-4 mt-2" style={{ borderColor: "var(--border)" }}>
-                    <button 
+                    <button
                         onClick={() => setShowHistory(!showHistory)}
                         className="text-xs sm:text-sm flex items-center"
                         style={{ color: "var(--primary)" }}
                     >
                         <span>{showHistory ? "Hide mood history" : "Show mood history"}</span>
-                        <svg 
-                            xmlns="http://www.w3.org/2000/svg" 
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
                             className={`h-4 w-4 ml-1 transition-transform ${showHistory ? "rotate-180" : ""}`}
-                            fill="none" 
-                            viewBox="0 0 24 24" 
+                            fill="none"
+                            viewBox="0 0 24 24"
                             stroke="currentColor"
                         >
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
-                    
+
                     <AnimatePresence>
                         {showHistory && (
-                            <motion.div 
+                            <motion.div
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: "auto" }}
                                 exit={{ opacity: 0, height: 0 }}
@@ -181,7 +181,7 @@ export default function MoodTracker() {
                             >
                                 {recentEntries.length > 0 ? (
                                     recentEntries.map((entry, index) => (
-                                        <div 
+                                        <div
                                             key={entry.date}
                                             className="flex items-center p-2 rounded-lg"
                                             style={{
@@ -194,11 +194,11 @@ export default function MoodTracker() {
                                                 <div className="text-sm font-medium">{formatDate(entry.date)}</div>
                                                 {entry.note && (
                                                     <div className="text-xs" style={{ color: "var(--muted-foreground)" }}>
-                                                        "{entry.note}"
+                                                        &quot;{entry.note}&quot;
                                                     </div>
                                                 )}
                                             </div>
-                                            <div 
+                                            <div
                                                 className="text-xs px-2 py-0.5 rounded-full"
                                                 style={{
                                                     backgroundColor: `${moods[entry.index].color}20`,
@@ -211,7 +211,7 @@ export default function MoodTracker() {
                                     ))
                                 ) : (
                                     <p className="text-sm italic" style={{ color: "var(--muted-foreground)" }}>
-                                        Your mood history will appear here once you've tracked your mood for several days.
+                                        Your mood history will appear here once you&apos;ve tracked your mood for several days.
                                     </p>
                                 )}
                             </motion.div>

@@ -8,12 +8,10 @@ import { ThemeCustomizer } from "@/components/ThemeCustomizer";
 import { ChecklistPlanner } from "@/components/ChecklistPlanner";
 import { WorkoutSchedule } from "@/components/WorkoutSchedule";
 import { ProfileCard } from "@/components/ProfileCard";
-import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
 export default function Home() {
-  const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

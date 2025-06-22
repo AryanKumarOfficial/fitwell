@@ -5,9 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ButtonHTMLAttributes } from "react";
 
-interface ThemeToggleProps extends ButtonHTMLAttributes<HTMLButtonElement> {}
-
-export default function ThemeToggle({ className, ...props }: ThemeToggleProps) {
+export default function ThemeToggle({ className, ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 

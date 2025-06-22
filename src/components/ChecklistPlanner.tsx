@@ -605,7 +605,7 @@ export function ChecklistPlanner() {
                             {weeklyPlan.days
                                 .find(day => day.day === selectedDay)?.items
                                 .filter(item => !activeCategory || item.category === activeCategory)
-                                .map((item, itemIndex) => {
+                                .map((item) => {
                                     const dayIndex = weeklyPlan.days.findIndex(d => d.day === selectedDay);
 
                                     return (
