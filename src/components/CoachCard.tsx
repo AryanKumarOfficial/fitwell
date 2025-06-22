@@ -91,7 +91,7 @@ export function CoachCard() {
 
           <Button
             onClick={() => setShowContact(!showContact)}
-            className="w-full mb-2 text-xs sm:text-sm py-1 sm:py-2"
+            className="w-full mb-2 text-xs sm:text-sm py-1 sm:py-2 cursor-pointer"
             style={{
               backgroundColor: "var(--primary)",
               color: "var(--primary-foreground)"

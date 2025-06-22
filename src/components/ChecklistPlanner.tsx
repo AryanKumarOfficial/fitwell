@@ -153,6 +153,7 @@ export function ChecklistPlanner() {
         return () => {
             document.removeEventListener('visibilitychange', checkForReset);
         };
+        //eslint-disable-next-line
     }, []);
 
     // Helper function to load weekly plan data

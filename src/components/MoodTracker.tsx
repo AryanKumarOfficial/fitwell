@@ -180,7 +180,7 @@ export default function MoodTracker() {
                                 className="mt-3 space-y-2"
                             >
                                 {recentEntries.length > 0 ? (
-                                    recentEntries.map((entry, index) => (
+                                    recentEntries.map((entry) => (
                                         <div
                                             key={entry.date}
                                             className="flex items-center p-2 rounded-lg"
