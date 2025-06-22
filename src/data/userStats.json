@@ -1,0 +1,60 @@
+{
+  "userData": {
+    "name": "Aryan Kumar",
+    "joinDate": "March 2023",
+    "streak": 42,
+    "level": 8,
+    "points": 4350,
+    "profileImage": null
+  },
+  "statsData": [
+    {
+      "id": "calories",
+      "label": "Calories Burned",
+      "value": "2,460",
+      "icon": "fire",
+      "change": {
+        "value": 12,
+        "isPositive": true
+      }
+    },
+    {
+      "id": "steps",
+      "label": "Steps",
+      "value": "8,921",
+      "icon": "footprints",
+      "change": {
+        "value": 5,
+        "isPositive": true
+      }
+    },
+    {
+      "id": "workouts",
+      "label": "Workouts",
+      "value": "12",
+      "icon": "award",
+      "change": {
+        "value": 2,
+        "isPositive": true
+      }
+    },
+    {
+      "id": "sleep",
+      "label": "Sleep",
+      "value": "7h 15m",
+      "icon": "moon",
+      "change": {
+        "value": 3,
+        "isPositive": false
+      }
+    }
+  ],
+  "badgesData": [
+    { "id": "streak30", "name": "30-Day Streak", "icon": "🔥", "earned": true, "date": "May 21, 2023" },
+    { "id": "workouts50", "name": "50 Workouts", "icon": "💪", "earned": true, "date": "April 15, 2023" },
+    { "id": "steps10k", "name": "10K Steps", "icon": "👣", "earned": true, "date": "June 2, 2023" },
+    { "id": "perfectWeek", "name": "Perfect Week", "icon": "⭐", "earned": true, "date": "Last week" },
+    { "id": "earlyRiser", "name": "Early Riser", "icon": "🌅", "earned": false, "progress": 3, "total": 5 },
+    { "id": "nutrition", "name": "Nutrition Master", "icon": "🥗", "earned": false, "progress": 8, "total": 10 }
+  ]
+}

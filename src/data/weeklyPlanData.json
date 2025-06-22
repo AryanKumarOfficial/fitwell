@@ -1,0 +1,60 @@
+{
+  "weeklyPlans": [
+    {
+      "id": "week1",
+      "name": "Week of June 22, 2025",
+      "days": [
+        {
+          "day": "Monday",
+          "items": [
+            { "id": "mon1", "text": "Upper body strength training", "completed": false, "category": "workout" },
+            { "id": "mon2", "text": "Protein-rich breakfast", "completed": false, "category": "nutrition" }
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "items": [
+            { "id": "tue1", "text": "30 min cardio session", "completed": false, "category": "workout" },
+            { "id": "tue2", "text": "Meal prep lunch", "completed": false, "category": "nutrition" }
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "items": [
+            { "id": "wed1", "text": "Rest day", "completed": false, "category": "recovery" },
+            { "id": "wed2", "text": "10 min stretching", "completed": false, "category": "recovery" }
+          ]
+        },
+        {
+          "day": "Thursday",
+          "items": [
+            { "id": "thu1", "text": "Lower body workout", "completed": false, "category": "workout" },
+            { "id": "thu2", "text": "Hydration focus day", "completed": false, "category": "nutrition" }
+          ]
+        },
+        {
+          "day": "Friday",
+          "items": [
+            { "id": "fri1", "text": "HIIT training", "completed": false, "category": "workout" },
+            { "id": "fri2", "text": "Meditation session", "completed": false, "category": "mindfulness" }
+          ]
+        },
+        {
+          "day": "Saturday",
+          "items": [
+            { "id": "sat1", "text": "Outdoor activity", "completed": false, "category": "workout" },
+            { "id": "sat2", "text": "Meal planning for next week", "completed": false, "category": "nutrition" }
+          ]
+        },
+        {
+          "day": "Sunday",
+          "items": [
+            { "id": "sun1", "text": "Active recovery", "completed": false, "category": "recovery" },
+            { "id": "sun2", "text": "Mental health check-in", "completed": false, "category": "mindfulness" }
+          ]
+        }
+      ]
+    }
+  ],
+  "lastUpdated": "2025-06-22T00:00:00.000Z"
+}

@@ -1,0 +1,10 @@
+{
+  "checklistItems": [
+    { "id": "1", "text": "Complete 30 min HIIT workout", "completed": false, "category": "workout" },
+    { "id": "2", "text": "Drink 8 glasses of water", "completed": true, "category": "nutrition" },
+    { "id": "3", "text": "10 min stretching routine", "completed": false, "category": "recovery" },
+    { "id": "4", "text": "5 min meditation", "completed": false, "category": "mindfulness" },
+    { "id": "5", "text": "Meal prep for tomorrow", "completed": false, "category": "nutrition" }
+  ],
+  "lastUpdated": "2025-06-22T00:00:00.000Z"
+}
