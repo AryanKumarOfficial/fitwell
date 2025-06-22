@@ -1,23 +1,49 @@
 "use client";
 import { useEffect, useState } from 'react';
-import { useTheme } from "next-themes"
-import { MdDarkMode, MdLightMode } from "react-icons/md"
+import { useTheme } from "next-themes";
+import { Moon, Sun } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { ButtonHTMLAttributes } from "react";
 
-export default function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+interface ThemeToggleProps extends ButtonHTMLAttributes<HTMLButtonElement> {}
+
+export default function ThemeToggle({ className, ...props }: ThemeToggleProps) {
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
+    setMounted(true);
+  }, []);
 
   if (!mounted) return null;
 
+  const isDark = resolvedTheme === "dark";
+
   return (
-    <button className='p-2 bg-gray-200 dark:bg-gray-700 text-sm rounded-lg' onClick={() => {
-      setTheme(theme === "dark" ? "light" : "dark")
-    }}>
-      {theme === "dark" ? <MdLightMode size={25} /> : <MdDarkMode size={25} />}
+    <button
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className={cn(
+        "p-2 rounded-md transition-colors",
+        "border",
+        "focus-visible:outline-none focus-visible:ring-2",
+        className
+      )}
+      style={{
+        backgroundColor: `var(--background)`,
+        borderColor: `var(--input)`,
+        color: `var(--foreground)`,
+      }}
+      {...props}
+    >
+      <span className="sr-only">
+        {isDark ? "Switch to light mode" : "Switch to dark mode"}
+      </span>
+      {isDark ? (
+        <Sun size={18} style={{ color: `var(--primary)` }} />
+      ) : (
+        <Moon size={18} style={{ color: `var(--primary)` }} />
+      )}
     </button>
   );
 }
